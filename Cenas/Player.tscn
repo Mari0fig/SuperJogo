@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=3 uid="uid://vnduk2i5f8rb"]
+
+[ext_resource type="Script" uid="uid://cl2yb4yfu13rc" path="res://Cenas/player.gd" id="1_ybxfy"]
+[ext_resource type="Texture2D" uid="uid://d3jwm15et3t22" path="res://Assets Super Mario Bros/Assets Super Mario Bros/Sprites/Mario_Small_Idle.png" id="2_gxa6g"]
+[ext_resource type="Texture2D" uid="uid://bausni6inywyv" path="res://Assets Super Mario Bros/Assets Super Mario Bros/Sprites/Mario_Small_Death.png" id="2_js5op"]
+[ext_resource type="Script" uid="uid://csxcbs4bbbkqv" path="res://Cenas/animacao.gd" id="3_gxa6g"]
+[ext_resource type="Texture2D" uid="uid://b7pkrn5h1n5lm" path="res://Assets Super Mario Bros/Assets Super Mario Bros/Sprites/Mario_Small_Run1.png" id="4_ew46v"]
+[ext_resource type="Texture2D" uid="uid://dlhg7nbxeials" path="res://Assets Super Mario Bros/Assets Super Mario Bros/Sprites/Mario_Small_Run2.png" id="5_e4l8r"]
+[ext_resource type="Texture2D" uid="uid://d01eopk6c4cx1" path="res://Assets Super Mario Bros/Assets Super Mario Bros/Sprites/Mario_Small_Run3.png" id="6_nm60e"]
+[ext_resource type="Texture2D" uid="uid://cal7r48xqmfrt" path="res://Assets Super Mario Bros/Assets Super Mario Bros/Sprites/Mario_Small_Slide.png" id="7_gj8fg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o0mhk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_js5op")
+}],
+"loop": true,
+"name": &"smal_death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_ew46v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_e4l8r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nm60e")
+}],
+"loop": true,
+"name": &"smallRun",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gxa6g")
+}],
+"loop": true,
+"name": &"small_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_gj8fg")
+}],
+"loop": true,
+"name": &"small_slide",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwqu2"]
+size = Vector2(12, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_js5op"]
+
+[node name="Player" type="CharacterBody2D"]
+collision_mask = 14
+script = ExtResource("1_ybxfy")
+
+[node name="animacao" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_o0mhk")
+animation = &"smallRun"
+script = ExtResource("3_gxa6g")
+
+[node name="colisao" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_vwqu2")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_js5op")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
